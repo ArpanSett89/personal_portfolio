@@ -1,5 +1,6 @@
 import { portfolioData } from './data/portfolio'
 import { useCopyEmail } from './hooks/useCopyEmail'
+import { useTheme } from './hooks/useTheme'
 import { Navbar, type NavItem } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { ProjectsSection } from './components/ProjectsSection'
@@ -20,6 +21,7 @@ const navItems: readonly NavItem[] = [
 function App() {
   const { personal, metrics, projects, experience, skills, education, languages } = portfolioData
   const { copied, copyEmail } = useCopyEmail(personal.email)
+  const { theme, toggleTheme } = useTheme()
 
   return (
     <div className="site-shell">
@@ -29,6 +31,8 @@ function App() {
         handle={personal.handle}
         specialization={personal.specialization}
         navItems={navItems}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main>

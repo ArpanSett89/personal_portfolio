@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { CloseIcon, MenuIcon } from './Icons'
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './Icons'
+import type { Theme } from '../hooks/useTheme'
 
 export interface NavItem {
   label: string
@@ -12,6 +13,8 @@ interface NavbarProps {
   handle: string
   specialization: string
   navItems: readonly NavItem[]
+  theme: Theme
+  onToggleTheme: () => void
 }
 
 export function Navbar({
@@ -20,6 +23,8 @@ export function Navbar({
   handle,
   specialization,
   navItems,
+  theme,
+  onToggleTheme,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -90,6 +95,23 @@ export function Navbar({
         </nav>
 
         <div className="header-actions">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={theme === 'dark'}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className={`theme-switch ${theme === 'light' ? 'is-light' : 'is-dark'}`}
+            onClick={onToggleTheme}
+          >
+            <span className="theme-switch-thumb" aria-hidden="true" />
+            <span className={`theme-switch-icon ${theme === 'light' ? 'is-active' : ''}`}>
+              <SunIcon />
+            </span>
+            <span className={`theme-switch-icon ${theme === 'dark' ? 'is-active' : ''}`}>
+              <MoonIcon />
+            </span>
+          </button>
           <a href="#contact" className="btn btn-primary btn-sm header-cta">
             Get in touch
           </a>
