@@ -4,6 +4,30 @@ export interface ProjectLink {
   url: string
 }
 
+export interface ProjectMockupMetric {
+  label: string
+  value: string
+}
+
+export interface ProjectMockupCard {
+  title: string
+  subtitle: string
+  badge: string
+}
+
+export interface ProjectPreviewConfig {
+  category: string
+  tagline: string
+  accent: string
+  accentGlow: string
+  screenTitle: string
+  screenStatus: string
+  metrics: ProjectMockupMetric[]
+  cards: ProjectMockupCard[]
+  quickActions: string[]
+  keyFeatures: string[]
+}
+
 export interface ProjectItem {
   id: string
   title: string
@@ -14,6 +38,7 @@ export interface ProjectItem {
   tags: string[]
   platforms: Array<'iOS' | 'Android'>
   links: ProjectLink[]
+  preview: ProjectPreviewConfig
 }
 
 export interface ExperienceItem {
@@ -96,6 +121,37 @@ export const portfolioData = {
           url: 'https://play.google.com/store/apps/details?id=com.zuelligpharma.ezrxplus&pcampaignid=web_share',
         },
       ],
+      preview: {
+        category: 'Healthcare · B2B Pharma',
+        tagline: 'One-stop platform for all your healthcare buying needs · 24/7',
+        accent: '#0f766e',
+        accentGlow: 'rgba(15, 118, 110, 0.26)',
+        screenTitle: 'EZRx+ Storefront',
+        screenStatus: '24/7 Live',
+        metrics: [
+          { label: 'Active SKUs', value: '1.2k+' },
+          { label: 'Availability', value: '24/7' },
+        ],
+        cards: [
+          {
+            title: 'Advanced Search & Recommendations',
+            subtitle: 'Instant autocomplete & personalized picks',
+            badge: 'Search',
+          },
+          {
+            title: 'Product QR Scan & Categories',
+            subtitle: 'Barcode lookup across medical supplies',
+            badge: 'Scan',
+          },
+        ],
+        quickActions: ['Categories', 'Promotions', 'QR Scan'],
+        keyFeatures: [
+          'Advanced Search with personalized product recommendations',
+          'Diverse medical supplies & consumer health category browser',
+          'Built-in Product QR & barcode scan for instant details',
+          'Centralized Promotions, Orders & Returns management 24/7',
+        ],
+      },
     },
     {
       id: 'ezconsult-malaysia',
@@ -122,6 +178,36 @@ export const portfolioData = {
           url: 'https://play.google.com/store/apps/details?id=my.zuelligpharma.ezconsult&pcampaignid=web_share',
         },
       ],
+      preview: {
+        category: 'Telehealth · Care Platform',
+        tagline: 'Calm patient-first UI built for smooth doctor visits',
+        accent: '#10b981',
+        accentGlow: 'rgba(16, 185, 129, 0.22)',
+        screenTitle: 'Patient Care Hub',
+        screenStatus: 'Consult Ready',
+        metrics: [
+          { label: 'Next Slot', value: 'Today' },
+          { label: 'Care Mode', value: 'Video / Rx' },
+        ],
+        cards: [
+          {
+            title: 'Upcoming Consultation',
+            subtitle: 'General Practice · Confirmed slot',
+            badge: 'Live',
+          },
+          {
+            title: 'Digital E-Prescription',
+            subtitle: 'Secure consultation summary & Rx',
+            badge: 'Verified',
+          },
+        ],
+        quickActions: ['Book Visit', 'Join Call', 'My Rx'],
+        keyFeatures: [
+          'Streamlined appointment booking and patient consultation flows',
+          'Consistent cross-platform experience maintained across iOS & Android',
+          'Proactive stability fixes and continuous production enhancements',
+        ],
+      },
     },
     {
       id: 'planit-nutrition',
@@ -145,6 +231,36 @@ export const portfolioData = {
           url: 'https://apps.apple.com/in/app/planit-nutrition/id6740267648',
         },
       ],
+      preview: {
+        category: 'Health & Wellness',
+        tagline: 'Energetic daily tracker with clean macro & meal cards',
+        accent: '#22c55e',
+        accentGlow: 'rgba(34, 197, 94, 0.22)',
+        screenTitle: 'Daily Wellness',
+        screenStatus: 'Goal On Track',
+        metrics: [
+          { label: 'Daily Target', value: '84%' },
+          { label: 'Check-In', value: '7d Streak' },
+        ],
+        cards: [
+          {
+            title: 'Meal & Macro Plan',
+            subtitle: 'Balanced daily nutrition schedule',
+            badge: 'Today',
+          },
+          {
+            title: 'Progress & Hydration',
+            subtitle: 'Firebase-synced wellness milestones',
+            badge: '+240 kcal',
+          },
+        ],
+        quickActions: ['Log Meal', 'Macros', 'Plan'],
+        keyFeatures: [
+          'Interactive daily nutrition, meal planning, and wellness tracking',
+          'Clean architecture backed by Firebase for responsive real-time sync',
+          'Polished iOS-first visual hierarchy and intuitive card workflows',
+        ],
+      },
     },
     {
       id: 'brainstake',
@@ -166,6 +282,36 @@ export const portfolioData = {
           url: 'https://play.google.com/store/apps/details?id=com.brainstake.app.prod',
         },
       ],
+      preview: {
+        category: 'Mobile Platform · Solo Build',
+        tagline: 'Bold modern dashboard crafted end-to-end in Flutter',
+        accent: '#8b5cf6',
+        accentGlow: 'rgba(139, 92, 246, 0.24)',
+        screenTitle: 'Activity Feed',
+        screenStatus: 'Production',
+        metrics: [
+          { label: 'Architecture', value: 'Clean' },
+          { label: 'Delivery', value: 'End-to-End' },
+        ],
+        cards: [
+          {
+            title: 'Interactive Workspace',
+            subtitle: 'Modular Flutter screens & smooth nav',
+            badge: 'v1.0+',
+          },
+          {
+            title: 'Store Release Pipeline',
+            subtitle: 'Signed builds & Play Console delivery',
+            badge: 'Live',
+          },
+        ],
+        quickActions: ['Explore', 'Activity', 'Profile'],
+        keyFeatures: [
+          'Designed and built solo from clean Flutter architecture to release',
+          'Responsive component system with fluid state transitions',
+          'Complete production signing, store packaging, and release ownership',
+        ],
+      },
     },
   ] satisfies ProjectItem[],
   experience: [

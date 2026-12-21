@@ -14,7 +14,7 @@ export function ExperienceSection({
   languages,
 }: ExperienceSectionProps) {
   // Show career progression chronologically from Step 01 -> latest role
-  const steps = [...experience].reverse()
+  const steps = [...experience]
   const [activeStepIndex, setActiveStepIndex] = useState(Math.max(0, steps.length - 1))
 
 
@@ -68,8 +68,7 @@ export function ExperienceSection({
             <div className="stepper-list">
               {steps.map((job, index) => {
                 const isActive = index === activeStepIndex
-                const stepNumber = `0${index + 1}`
-
+                const stepNumber = String(steps.length - index).padStart(2, '0')
                 return (
                   <div
                     key={job.id}
