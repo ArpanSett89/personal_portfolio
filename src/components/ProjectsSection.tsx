@@ -58,8 +58,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <span className="section-eyebrow">02 / Featured Projects</span>
             <h2 className="section-title">Shipped Mobile Applications</h2>
             <p className="section-subtitle">
-              Tap any app card to inspect it inside the interactive mobile preview, switch
-              between overview and stack tabs, or launch the live store listing.
+              Select any project card to preview the app&apos;s look and feel inside the
+              mobile frame alongside its description and key features.
             </p>
           </div>
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { ProjectItem } from '../data/portfolio'
 import { AppleIcon, ArrowUpRightIcon, PlayStoreIcon } from './Icons'
 
@@ -14,19 +15,30 @@ export function ProjectCard({
   isSelected,
   onSelect,
 }: ProjectCardProps) {
+  const cardStyle = {
+    animationDelay: `${index * 70}ms`,
+    '--app-accent': project.preview.accent,
+    '--app-glow': project.preview.accentGlow,
+  } as CSSProperties
+
   return (
     <article
       className={`project-card ${isSelected ? 'is-selected' : ''}`}
-      style={{ animationDelay: `${index * 70}ms` }}
+      style={cardStyle}
     >
       <button
         type="button"
         className="project-card-trigger"
         onClick={onSelect}
         aria-pressed={isSelected}
+        data-cursor={isSelected ? 'Active' : 'Preview'}
       >
         <div className="project-meta">
-          <span className="project-company">{project.company}</span>
+          <div className="project-meta-left">
+            <span className="project-accent-dot" aria-hidden="true" />
+            <span className="project-company">{project.company}</span>
+            <span className="project-category-chip">{project.preview.category}</span>
+          </div>
           <div className="platform-badges">
             {isSelected && (
               <span className="previewing-pill">
@@ -70,6 +82,7 @@ export function ProjectCard({
             target="_blank"
             rel="noreferrer"
             className="store-link"
+            data-cursor="Open"
           >
             {link.platform === 'ios' ? <AppleIcon /> : <PlayStoreIcon />}
             <span>{link.label}</span>

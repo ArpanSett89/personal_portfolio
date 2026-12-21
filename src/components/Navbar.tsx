@@ -103,6 +103,7 @@ export function Navbar({
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             className={`theme-switch ${theme === 'light' ? 'is-light' : 'is-dark'}`}
             onClick={onToggleTheme}
+            data-cursor={theme === 'dark' ? 'Light' : 'Dark'}
           >
             <span className="theme-switch-thumb" aria-hidden="true" />
             <span className={`theme-switch-icon ${theme === 'light' ? 'is-active' : ''}`}>

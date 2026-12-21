@@ -8,6 +8,7 @@ import { ExperienceSection } from './components/ExperienceSection'
 import { SkillsSection } from './components/SkillsSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
+import { DesignerCursor } from './components/DesignerCursor'
 import './App.css'
 
 const navItems: readonly NavItem[] = [
@@ -25,6 +26,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <DesignerCursor />
       <Navbar
         name={personal.name}
         initials={personal.initials}
