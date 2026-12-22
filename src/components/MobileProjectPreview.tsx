@@ -24,7 +24,6 @@ const deviceTabs: ReadonlyArray<{ id: DeviceTab; label: string }> = [
 interface MobileProjectPreviewProps {
   project: ProjectItem
   deviceOS: DeviceOS
-  onChangeDeviceOS: (os: DeviceOS) => void
   currentIndex: number
   totalCount: number
   onPrev: () => void
@@ -35,7 +34,6 @@ interface MobileProjectPreviewProps {
 export function MobileProjectPreview({
   project,
   deviceOS,
-  onChangeDeviceOS,
   currentIndex,
   totalCount,
   onPrev,
@@ -44,9 +42,6 @@ export function MobileProjectPreview({
 }: MobileProjectPreviewProps) {
   const [activeTab, setActiveTab] = useState<DeviceTab>('overview')
   const activeTabIndex = deviceTabs.findIndex((tab) => tab.id === activeTab)
-
-  const supportsIOS = project.platforms.includes('iOS')
-  const supportsAndroid = project.platforms.includes('Android')
   const isAndroid = deviceOS === 'android'
 
   const themeStyle = {
