@@ -998,10 +998,65 @@
   position: sticky;
   top: 94px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-os-switcher {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(92px, 1fr));
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  gap: 4px;
+}
+
+.phone-os-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.phone-os-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.phone-os-btn:hover:not(:disabled) {
+  color: var(--text-strong);
+}
+
+.phone-os-btn.is-active {
+  background: color-mix(in srgb, var(--app-accent, var(--accent)) 16%, transparent);
+  border-color: color-mix(in srgb, var(--app-accent, var(--accent)) 42%, transparent);
+  color: var(--text-strong);
+}
+
+.phone-os-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
 }
 
 .phone-device {
+  position: relative;
   width: 100%;
   max-width: 376px;
   padding: 10px;
@@ -1013,7 +1068,53 @@
     0 0 42px -18px var(--app-glow, rgba(56, 189, 248, 0.32));
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease;
+    box-shadow 0.35s ease,
+    border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-device.is-android {
+  padding: 9px;
+  border-radius: 26px;
+}
+
+.phone-hw-btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition:
+    opacity 0.25s ease,
+    top 0.25s ease,
+    height 0.25s ease;
+}
+
+.phone-hw-left-1 {
+  left: -3px;
+  top: 108px;
+  height: 26px;
+}
+
+.phone-hw-left-2 {
+  left: -3px;
+  top: 146px;
+  height: 44px;
+}
+
+.phone-hw-right {
+  right: -3px;
+  top: 132px;
+  height: 62px;
+}
+
+.phone-device.is-android .phone-hw-left-1,
+.phone-device.is-android .phone-hw-left-2 {
+  opacity: 0;
+}
+
+.phone-device.is-android .phone-hw-right {
+  top: 108px;
+  height: 74px;
 }
 
 .phone-device:hover {
@@ -1035,6 +1136,12 @@
   border: 1px solid var(--border);
   padding: 14px 16px 10px;
   overflow: hidden;
+  transition: border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-device.is-android .phone-bezel {
+  border-radius: 18px;
+  padding: 12px 16px 9px;
 }
 
 .phone-status-bar {
@@ -1042,6 +1149,19 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
+}
+
+.phone-status-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.android-notif-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--app-accent, var(--accent));
 }
 
 .phone-time {
@@ -1063,6 +1183,17 @@
   padding-right: 7px;
 }
 
+.phone-punch-hole {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .phone-camera {
   width: 8px;
   height: 8px;
@@ -1070,10 +1201,54 @@
   background: radial-gradient(circle at 35% 35%, #38bdf8, #0f172a 70%);
 }
 
+.phone-punch-hole .phone-camera {
+  width: 6px;
+  height: 6px;
+}
+
 .phone-status-icons {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.android-network-tag {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+}
+
+.android-battery-icon {
+  position: relative;
+  width: 10px;
+  height: 15px;
+  border-radius: 2px;
+  border: 1px solid var(--battery-border);
+  padding: 1px;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.android-battery-icon::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--battery-border);
+}
+
+.android-battery-icon i {
+  display: block;
+  width: 100%;
+  height: 78%;
+  border-radius: 1px;
+  background: var(--emerald);
 }
 
 .signal-bars {
@@ -1195,11 +1370,40 @@
 }
 
 .phone-platform-chip,
-.phone-flutter-badge {
+.phone-flutter-badge,
+.phone-os-badge {
   font-family: var(--mono);
   font-size: 0.68rem;
   padding: 3px 8px;
   border-radius: 999px;
+}
+
+.phone-os-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: color-mix(in srgb, var(--app-accent, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-accent, var(--accent)) 36%, transparent);
+  color: var(--text-strong);
+}
+
+.phone-os-badge svg {
+  width: 11px;
+  height: 11px;
+  color: var(--app-accent, var(--accent));
+}
+
+.phone-device.is-android .phone-segmented {
+  border-radius: 999px;
+}
+
+.phone-device.is-android .phone-segmented-thumb {
+  border-radius: 999px;
+}
+
+.phone-device.is-android .phone-store-btn,
+.phone-device.is-android .phone-feature-item {
+  border-radius: 14px;
 }
 
 .phone-platform-chip {
@@ -2313,6 +2517,37 @@
   margin: 0 auto;
 }
 
+.phone-android-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  max-width: 190px;
+  margin: 2px auto 0;
+  padding: 2px 0;
+}
+
+.android-nav-back {
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 9px solid var(--phone-indicator-bg);
+}
+
+.android-nav-home {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.75px solid var(--phone-indicator-bg);
+}
+
+.android-nav-recents {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1.75px solid var(--phone-indicator-bg);
+}
+
 /* Experience & Education */
 .experience-layout {
   display: grid;
@@ -3387,6 +3622,9 @@
   .project-card,
   .store-link,
   .phone-device,
+  .phone-bezel,
+  .phone-os-btn,
+  .phone-hw-btn,
   .app-mockup-pill,
   .app-mockup-card,
   .tablet-device,

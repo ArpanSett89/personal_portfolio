@@ -221,7 +221,7 @@ export const portfolioData = {
         'Focused on clean architecture, timely releases, and continuous refinement',
       ],
       tags: ['Flutter', 'Dart', 'Firebase', 'Clean Architecture'],
-      platforms: ['iOS'],
+      platforms: ['iOS', 'Android'],
       // Note: Your CV listed the EZConsult Android URL under PlanIT Nutrition.
       // Add the exact PlanIT Nutrition Play Store link here when available.
       links: [
@@ -229,6 +229,11 @@ export const portfolioData = {
           label: 'App Store',
           platform: 'ios',
           url: 'https://apps.apple.com/in/app/planit-nutrition/id6740267648',
+        },
+        {
+          label: 'Google Play',
+          platform: 'android',
+          url: 'https://play.google.com/store/apps/details?id=planit.club.planit.sp&pcampaignid=web_share',
         },
       ],
       preview: {
@@ -274,8 +279,13 @@ export const portfolioData = {
         'Managed code quality and App Store / Play Store deployment workflows',
       ],
       tags: ['Flutter', 'Dart', 'Solo Ownership', 'Store Deployment'],
-      platforms: ['Android'],
+      platforms: ['iOS', 'Android'],
       links: [
+        {
+          label: 'App Store',
+          platform: 'ios',
+          url: 'https://apps.apple.com/in/app/brainstake/id6755523007',
+        },
         {
           label: 'Google Play',
           platform: 'android',
@@ -283,7 +293,63 @@ export const portfolioData = {
         },
       ],
       preview: {
-        category: 'Mobile Platform · Solo Build',
+        category: 'Education platform · Solo Build',
+        tagline: 'Bold modern dashboard crafted end-to-end in Flutter',
+        accent: '#8b5cf6',
+        accentGlow: 'rgba(139, 92, 246, 0.24)',
+        screenTitle: 'Activity Feed',
+        screenStatus: 'Production',
+        metrics: [
+          { label: 'Architecture', value: 'Clean' },
+          { label: 'Delivery', value: 'End-to-End' },
+        ],
+        cards: [
+          {
+            title: 'Interactive Workspace',
+            subtitle: 'Modular Flutter screens & smooth nav',
+            badge: 'v1.0+',
+          },
+          {
+            title: 'Store Release Pipeline',
+            subtitle: 'Signed builds & Play Console delivery',
+            badge: 'Live',
+          },
+        ],
+        quickActions: ['Explore', 'Activity', 'Profile'],
+        keyFeatures: [
+          'Designed and built solo from clean Flutter architecture to release',
+          'Responsive component system with fluid state transitions',
+          'Complete production signing, store packaging, and release ownership',
+        ],
+      },
+    },
+    {
+      id: 'brainstake admin',
+      title: 'BrainStake Admin',
+      role: 'Solo Flutter Developer',
+      company: 'Nextzen Minds',
+      summary:
+        'End-to-end mobile application developed independently from architecture and implementation through store release management.',
+      highlights: [
+        'Built as the sole Flutter Developer responsible for full app delivery',
+        'Managed code quality and App Store / Play Store deployment workflows',
+      ],
+      tags: ['Flutter', 'Dart', 'Solo Ownership', 'Store Deployment'],
+      platforms: ['iOS', 'Android'],
+      links: [
+        {
+          label: 'App Store',
+          platform: 'ios',
+          url: 'https://apps.apple.com/in/app/brainstake-admin/id6756042935',
+        },
+        {
+          label: 'Google Play',
+          platform: 'android',
+          url: 'https://play.google.com/store/apps/details?id=com.brainstake.admin.app.prod',
+        },
+      ],
+      preview: {
+        category: 'Education platform · Solo Build',
         tagline: 'Bold modern dashboard crafted end-to-end in Flutter',
         accent: '#8b5cf6',
         accentGlow: 'rgba(139, 92, 246, 0.24)',
@@ -326,9 +392,9 @@ export const portfolioData = {
         'Contributing as a Flutter Developer to the PlanIT Nutrition application, building key features with the team while maintaining timely delivery and code quality.',
         'Developed PlanIT Web as the sole Flutter Developer, owning delivery, code quality, and App Store & Play Store deployment workflows.',
         'Contributing as a Flutter Developer to the PlanIT Service Provider application, partnering with the team on core features and continuous improvement.',
-        'Developed BrainStake as the sole Flutter Developer, overseeing architecture, implementation, and App Store & Play Store releases.',
+        'Developed BrainStake and BrainStake Admin as the sole Flutter Developer, overseeing architecture, implementation, and App Store & Play Store releases.',
       ],
-      tech: ['Flutter', 'Dart', 'Flutter Web', 'Firebase', 'App Store', 'Play Store'],
+      tech: ['Flutter', 'Dart', 'Firebase', 'App Store', 'Play Store'],
     },
     {
       id: 'cbnits',
