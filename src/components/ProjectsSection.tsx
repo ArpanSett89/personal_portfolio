@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ProjectItem } from '../data/portfolio'
 import { ProjectCard } from './ProjectCard'
-import { MobileProjectPreview } from './MobileProjectPreview'
+import { MobileProjectPreview, type DeviceOS } from './MobileProjectPreview'
 
 type PlatformFilter = 'All' | 'iOS' | 'Android'
 
@@ -14,6 +14,7 @@ interface ProjectsSectionProps {
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>('All')
   const [selectedId, setSelectedId] = useState<string>(projects[0]?.id ?? '')
+  const [preferredOS, setPreferredOS] = useState<DeviceOS>('ios')
 
   const filteredProjects =
     platformFilter === 'All'
@@ -27,14 +28,36 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const activeProject = filteredProjects[activeIndex] ?? filteredProjects[0]
   const activeFilterIndex = filterOptions.indexOf(platformFilter)
 
+  const resolvedOS: DeviceOS = (() => {
+    if (platformFilter === 'iOS') return 'ios'
+    if (platformFilter === 'Android') return 'android'
+    if (activeProject && activeProject.platforms.length === 1) {
+      return activeProject.platforms[0] === 'Android' ? 'android' : 'ios'
+    }
+    return preferredOS
+  })()
+
   const handleFilterChange = (filter: PlatformFilter) => {
     setPlatformFilter(filter)
+    if (filter === 'iOS') {
+      setPreferredOS('ios')
+    } else if (filter === 'Android') {
+      setPreferredOS('android')
+    }
     const nextList =
       filter === 'All'
         ? projects
         : projects.filter((project) => project.platforms.includes(filter))
     if (nextList.length > 0 && !nextList.some((p) => p.id === selectedId)) {
       setSelectedId(nextList[0].id)
+    }
+  }
+
+  const handleDeviceOSChange = (os: DeviceOS) => {
+    setPreferredOS(os)
+    if (platformFilter !== 'All') {
+      const targetFilter: PlatformFilter = os === 'ios' ? 'iOS' : 'Android'
+      handleFilterChange(targetFilter)
     }
   }
 
@@ -104,6 +127,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           {activeProject && (
             <MobileProjectPreview
               project={activeProject}
+              deviceOS={resolvedOS}
+              onChangeDeviceOS={handleDeviceOSChange}
               currentIndex={activeIndex}
               totalCount={filteredProjects.length}
               onPrev={handlePrev}

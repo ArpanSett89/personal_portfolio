@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { ProjectItem } from '../data/portfolio'
 import {
+  AndroidIcon,
   AppleIcon,
   ArrowUpRightIcon,
   CheckIcon,
@@ -9,6 +10,8 @@ import {
   PlayStoreIcon,
   SmartphoneIcon,
 } from './Icons'
+
+export type DeviceOS = 'ios' | 'android'
 
 type DeviceTab = 'overview' | 'features' | 'stack'
 
@@ -20,6 +23,8 @@ const deviceTabs: ReadonlyArray<{ id: DeviceTab; label: string }> = [
 
 interface MobileProjectPreviewProps {
   project: ProjectItem
+  deviceOS: DeviceOS
+  onChangeDeviceOS: (os: DeviceOS) => void
   currentIndex: number
   totalCount: number
   onPrev: () => void
@@ -29,6 +34,8 @@ interface MobileProjectPreviewProps {
 
 export function MobileProjectPreview({
   project,
+  deviceOS,
+  onChangeDeviceOS,
   currentIndex,
   totalCount,
   onPrev,
@@ -38,30 +45,67 @@ export function MobileProjectPreview({
   const [activeTab, setActiveTab] = useState<DeviceTab>('overview')
   const activeTabIndex = deviceTabs.findIndex((tab) => tab.id === activeTab)
 
+  const supportsIOS = project.platforms.includes('iOS')
+  const supportsAndroid = project.platforms.includes('Android')
+  const isAndroid = deviceOS === 'android'
+
+  const themeStyle = {
+    '--app-accent': project.preview.accent,
+    '--app-glow': project.preview.accentGlow,
+  } as CSSProperties
+
   return (
-    <aside className="phone-stage" aria-label={`Interactive mobile preview for ${project.title}`}>
-      <div className="phone-device">
+    <aside
+      className="phone-stage"
+      style={themeStyle}
+      aria-label={`Interactive ${isAndroid ? 'Android' : 'iOS'} preview for ${project.title}`}
+    >
+
+      <div className={`phone-device ${isAndroid ? 'is-android' : 'is-ios'}`}>
+        {/* Side Hardware Buttons */}
+        <span className="phone-hw-btn phone-hw-left-1" aria-hidden="true" />
+        <span className="phone-hw-btn phone-hw-left-2" aria-hidden="true" />
+        <span className="phone-hw-btn phone-hw-right" aria-hidden="true" />
+
         <div className="phone-bezel">
-          {/* Status bar & Dynamic Island */}
-          <div className="phone-status-bar">
-            <span className="phone-time">9:41</span>
-            <div className="phone-island" aria-hidden="true">
-              <span className="phone-camera" />
+          {/* OS-Specific Status Bar */}
+          <div className={`phone-status-bar ${isAndroid ? 'is-android' : 'is-ios'}`}>
+            <div className="phone-status-left">
+              <span className="phone-time">{isAndroid ? '12:30' : '9:41'}</span>
+              {isAndroid && <span className="android-notif-dot" aria-hidden="true" />}
             </div>
+
+            {isAndroid ? (
+              <div className="phone-punch-hole" aria-hidden="true">
+                <span className="phone-camera" />
+              </div>
+            ) : (
+              <div className="phone-island" aria-hidden="true">
+                <span className="phone-camera" />
+              </div>
+            )}
+
             <div className="phone-status-icons" aria-hidden="true">
+              {isAndroid && <span className="android-network-tag">5G</span>}
               <span className="signal-bars">
                 <i />
                 <i />
                 <i />
               </span>
-              <span className="battery-icon">
-                <i />
-              </span>
+              {isAndroid ? (
+                <span className="android-battery-icon">
+                  <i />
+                </span>
+              ) : (
+                <span className="battery-icon">
+                  <i />
+                </span>
+              )}
             </div>
           </div>
 
           {/* Animated App Screen */}
-          <div key={project.id} className="phone-screen-body">
+          <div key={`${project.id}-${deviceOS}`} className="phone-screen-body">
             <div className="phone-app-banner">
               <div className="phone-app-icon" aria-hidden="true">
                 <SmartphoneIcon />
@@ -74,6 +118,10 @@ export function MobileProjectPreview({
             </div>
 
             <div className="phone-platform-row">
+              <span className="phone-os-badge">
+                {isAndroid ? <AndroidIcon /> : <AppleIcon />}
+                <span>{isAndroid ? 'Android · Material' : 'iOS · Cupertino'}</span>
+              </span>
               {project.platforms.map((platform) => (
                 <span key={platform} className="phone-platform-chip">
                   {platform} Build
@@ -196,7 +244,15 @@ export function MobileProjectPreview({
               </button>
             </div>
 
-            <div className="phone-home-indicator" aria-hidden="true" />
+            {isAndroid ? (
+              <div className="phone-android-nav" aria-hidden="true">
+                <span className="android-nav-back" />
+                <span className="android-nav-home" />
+                <span className="android-nav-recents" />
+              </div>
+            ) : (
+              <div className="phone-home-indicator" aria-hidden="true" />
+            )}
           </div>
         </div>
       </div>
