@@ -53,14 +53,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     }
   }
 
-  const handleDeviceOSChange = (os: DeviceOS) => {
-    setPreferredOS(os)
-    if (platformFilter !== 'All') {
-      const targetFilter: PlatformFilter = os === 'ios' ? 'iOS' : 'Android'
-      handleFilterChange(targetFilter)
-    }
-  }
-
   const handlePrev = () => {
     if (filteredProjects.length <= 1) return
     const prevIndex = (activeIndex - 1 + filteredProjects.length) % filteredProjects.length
@@ -128,7 +120,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <MobileProjectPreview
               project={activeProject}
               deviceOS={resolvedOS}
-              onChangeDeviceOS={handleDeviceOSChange}
               currentIndex={activeIndex}
               totalCount={filteredProjects.length}
               onPrev={handlePrev}
