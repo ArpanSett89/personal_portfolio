@@ -38,10 +38,12 @@ function resolveTarget(target: EventTarget | null): {
 }
 
 /**
- * Precision designer cursor with an instant center reticle dot and
- * smoothly interpolated outer ring that morphs across interactive targets.
+ * Mobile-developer designer cursor: shows a circular touch reticle by default,
+ * morphs into a mini phone wireframe on interactive hover, and emits a tap
+ * ripple on click.
  */
 export function DesignerCursor() {
+  const layerRef = useRef<HTMLDivElement>(null)
   const dotRef = useRef<HTMLDivElement>(null)
   const ringRef = useRef<HTMLDivElement>(null)
   const labelRef = useRef<HTMLSpanElement>(null)
@@ -97,10 +99,31 @@ export function DesignerCursor() {
       document.documentElement.classList.toggle('has-custom-cursor', nextVisible && enabled)
     }
 
+    const spawnTapRipple = (x: number, y: number) => {
+      const layer = layerRef.current
+      if (!layer) return
+
+      const ripple = document.createElement('span')
+      ripple.className = 'designer-cursor-ripple'
+      ripple.style.left = `${x}px`
+      ripple.style.top = `${y}px`
+
+      let removed = false
+      const cleanup = () => {
+        if (removed) return
+        removed = true
+        ripple.remove()
+      }
+
+      ripple.addEventListener('animationend', cleanup, { once: true })
+      window.setTimeout(cleanup, 600)
+      layer.appendChild(ripple)
+    }
+
     const tick = () => {
       if (!enabled) return
 
-      const ease = 0.18
+      const ease = 0.2
       ringX += (mouseX - ringX) * ease
       ringY += (mouseY - ringY) * ease
 
@@ -134,6 +157,7 @@ export function DesignerCursor() {
       if (!enabled || (event.pointerType && event.pointerType !== 'mouse')) return
       dotRef.current?.classList.add('is-pressed')
       ringRef.current?.classList.add('is-pressed')
+      spawnTapRipple(event.clientX, event.clientY)
     }
 
     const handlePointerUp = () => {
@@ -185,12 +209,10 @@ export function DesignerCursor() {
   }, [])
 
   return (
-    <div className="designer-cursor-layer" aria-hidden="true">
+    <div ref={layerRef} className="designer-cursor-layer" aria-hidden="true">
       <div ref={ringRef} className="designer-cursor-ring">
-        <span className="cursor-corner cursor-corner-tl" />
-        <span className="cursor-corner cursor-corner-tr" />
-        <span className="cursor-corner cursor-corner-bl" />
-        <span className="cursor-corner cursor-corner-br" />
+        <span className="cursor-phone-notch" />
+        <span className="cursor-phone-home" />
         <span ref={labelRef} className="designer-cursor-label" />
       </div>
       <div ref={dotRef} className="designer-cursor-dot" />
