@@ -87,10 +87,10 @@ export const portfolioData = {
     github: '',
     headline: 'Building clean, scalable cross-platform apps for iOS, Android & Web.',
     summary:
-      'Flutter Developer with over 3 years of experience in designing, developing, and deploying high-quality cross-platform mobile applications. Skilled in Flutter, Dart, Firebase, and end-to-end deployment processes for both iOS and Android platforms, delivering robust, scalable apps with clean architecture and high code quality.',
+      'Flutter Developer with over 4 years of experience in designing, developing, and deploying high-quality cross-platform mobile applications. Skilled in Flutter, Dart, Firebase, and end-to-end deployment processes for both iOS and Android platforms, delivering robust, scalable apps with clean architecture and high code quality.',
   },
   metrics: [
-    { value: '3+ yrs', label: 'Flutter & Dart Experience' },
+    { value: '4+ yrs', label: 'Flutter & Dart Experience' },
     { value: '4+', label: 'Live Store Applications' },
     { value: 'iOS & Android', label: 'End-to-End Store Releases' },
     { value: 'Bloc · DDD · TDD', label: 'Clean Architecture Focus' },
