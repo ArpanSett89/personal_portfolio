@@ -1,3 +1,8 @@
+import brainstakePreviewImg from '../assets/brainstake-preview.jpg'
+import ezconsultPreviewImg from '../assets/ezconsult-preview.jpg'
+import ezrxPreviewImg from '../assets/ezrx-preview.jpg'
+import planitPreviewImg from '../assets/planit-preview.jpg'
+
 export interface ProjectLink {
   label: string
   platform: 'ios' | 'android' | 'web' | 'github'
@@ -20,6 +25,7 @@ export interface ProjectPreviewConfig {
   tagline: string
   accent: string
   accentGlow: string
+  previewImage?: string
   screenTitle: string
   screenStatus: string
   metrics: ProjectMockupMetric[]
@@ -126,6 +132,7 @@ export const portfolioData = {
         tagline: 'One-stop platform for all your healthcare buying needs · 24/7',
         accent: '#0f766e',
         accentGlow: 'rgba(15, 118, 110, 0.26)',
+        previewImage: ezrxPreviewImg,
         screenTitle: 'EZRx+ Storefront',
         screenStatus: '24/7 Live',
         metrics: [
@@ -183,6 +190,7 @@ export const portfolioData = {
         tagline: 'Calm patient-first UI built for smooth doctor visits',
         accent: '#10b981',
         accentGlow: 'rgba(16, 185, 129, 0.22)',
+        previewImage: ezconsultPreviewImg,
         screenTitle: 'Patient Care Hub',
         screenStatus: 'Consult Ready',
         metrics: [
@@ -241,6 +249,7 @@ export const portfolioData = {
         tagline: 'Energetic daily tracker with clean macro & meal cards',
         accent: '#22c55e',
         accentGlow: 'rgba(34, 197, 94, 0.22)',
+        previewImage: planitPreviewImg,
         screenTitle: 'Daily Wellness',
         screenStatus: 'Goal On Track',
         metrics: [
@@ -297,6 +306,7 @@ export const portfolioData = {
         tagline: 'Bold modern dashboard crafted end-to-end in Flutter',
         accent: '#8b5cf6',
         accentGlow: 'rgba(139, 92, 246, 0.24)',
+        previewImage: brainstakePreviewImg,
         screenTitle: 'Activity Feed',
         screenStatus: 'Production',
         metrics: [
@@ -352,6 +362,7 @@ export const portfolioData = {
         category: 'Education platform · Solo Build',
         tagline: 'Bold modern dashboard crafted end-to-end in Flutter',
         accent: '#8b5cf6',
+        previewImage: brainstakePreviewImg,
         accentGlow: 'rgba(139, 92, 246, 0.24)',
         screenTitle: 'Activity Feed',
         screenStatus: 'Production',
