@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { ProjectItem } from '../data/portfolio'
 import { ProjectCard } from './ProjectCard'
 import { MobileProjectPreview, type DeviceOS } from './MobileProjectPreview'
@@ -73,8 +73,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <span className="section-eyebrow">02 / Featured Projects</span>
             <h2 className="section-title">Shipped Mobile Applications</h2>
             <p className="section-subtitle">
-              Select any app card to preview its screens inside the iOS or Android device
-              frame, or launch the live store listing.
+              Choose an app from the showcase dock to explore its architecture, impact,
+              and live mobile gallery preview across iOS and Android.
             </p>
           </div>
 
@@ -103,18 +103,65 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           </div>
         </div>
 
-        <div className="projects-showcase">
-          <div key={platformFilter} className="projects-list">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard
+        {/* Interactive App Selector Dock */}
+        <div
+          className="projects-dock"
+          role="tablist"
+          aria-label="Select a shipped mobile application"
+        >
+          {filteredProjects.map((project, index) => {
+            const isSelected = activeProject?.id === project.id
+            const itemStyle = {
+              '--app-accent': project.preview.accent,
+              '--app-glow': project.preview.accentGlow,
+            } as CSSProperties
+
+            return (
+              <button
                 key={project.id}
-                project={project}
-                index={index}
-                isSelected={activeProject?.id === project.id}
-                onSelect={() => setSelectedId(project.id)}
-              />
-            ))}
-          </div>
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                style={itemStyle}
+                data-cursor={isSelected ? 'Active' : 'Preview'}
+                className={`project-dock-item ${isSelected ? 'is-selected' : ''}`}
+                onClick={() => setSelectedId(project.id)}
+              >
+                {project.preview.previewImage ? (
+                  <img
+                    src={project.preview.previewImage}
+                    alt=""
+                    aria-hidden="true"
+                    className="project-dock-thumb"
+                  />
+                ) : (
+                  <span className="project-dock-fallback" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                )}
+                <span className="project-dock-copy">
+                  <span className="project-dock-title-row">
+                    <span className="project-dock-dot" aria-hidden="true" />
+                    <span className="project-dock-title">{project.title}</span>
+                  </span>
+                  <span className="project-dock-sub">{project.preview.category}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Balanced 2-Column Spotlight Showcase */}
+        <div className="projects-showcase">
+          {activeProject && (
+            <ProjectCard
+              project={activeProject}
+              currentIndex={activeIndex}
+              totalCount={filteredProjects.length}
+              onPrev={handlePrev}
+              onNext={handleNext}
+            />
+          )}
 
           {activeProject && (
             <MobileProjectPreview

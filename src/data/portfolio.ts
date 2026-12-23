@@ -2,7 +2,8 @@ import brainstakeAdminPreviewImg from '../assets/brainstake-admin-preview.jpg'
 import brainstakePreviewImg from '../assets/brainstake-preview.jpg'
 import ezconsultPreviewImg from '../assets/ezconsult-preview.jpg'
 import ezrxPreviewImg from '../assets/ezrx-preview.jpg'
-import planitPreviewImg from '../assets/planit-preview.jpg'
+import planitPreviewImg from '../assets/planit-preview.png'
+import planitSPPreviewImg from '../assets/planit-sp-preview.png'
 
 export interface ProjectLink {
   label: string
@@ -98,7 +99,7 @@ export const portfolioData = {
   },
   metrics: [
     { value: '4+ yrs', label: 'Flutter & Dart Experience' },
-    { value: '4+', label: 'Live Store Applications' },
+    { value: '6', label: 'Live Store Applications' },
     { value: 'iOS & Android', label: 'End-to-End Store Releases' },
     { value: 'Bloc · DDD · TDD', label: 'Clean Architecture Focus' },
   ],
@@ -231,14 +232,64 @@ export const portfolioData = {
       ],
       tags: ['Flutter', 'Dart', 'Firebase', 'Clean Architecture'],
       platforms: ['iOS', 'Android'],
-      // Note: Your CV listed the EZConsult Android URL under PlanIT Nutrition.
-      // Add the exact PlanIT Nutrition Play Store link here when available.
       links: [
         {
           label: 'App Store',
           platform: 'ios',
           url: 'https://apps.apple.com/in/app/planit-nutrition/id6740267648',
         },
+        {
+          label: 'Google Play',
+          platform: 'android',
+          url: 'https://play.google.com/store/apps/details?id=planit.club.planitp&pcampaignid=web_share',
+        },
+      ],
+      preview: {
+        category: 'Health & Wellness',
+        tagline: 'Energetic daily tracker with clean macro & meal cards',
+        accent: '#22c55e',
+        accentGlow: 'rgba(34, 197, 94, 0.22)',
+        previewImage: planitPreviewImg,
+        screenTitle: 'Get Fresh Food & Fitness products',
+        screenStatus: '24/7 Live',
+        metrics: [
+          { label: 'Fresh Food', value: '100%' },
+          { label: 'Fitness Goal Progress', value: '7d Streak' },
+        ],
+        cards: [
+          {
+            title: 'Best meal & fitness product',
+            subtitle: 'Balanced daily nutrition along with fitness product',
+            badge: 'Today',
+          },
+          {
+            title: 'Progress & Hydration',
+            subtitle: 'Firebase-synced wellness milestones',
+            badge: '+240 kcal',
+          },
+        ],
+        quickActions: ['Log Meal', 'Macros', 'Plan'],
+        keyFeatures: [
+          'Interactive daily nutrition, meals, and fitness products',
+          'Clean architecture backed by Firebase for responsive real-time sync',
+          'Polished iOS-first visual hierarchy and intuitive card workflows',
+        ],
+      },
+    },
+    {
+      id: 'planit-nutrition-service-provider',
+      title: 'PlanIT SP',
+      role: 'Flutter Developer',
+      company: 'Nextzen Minds',
+      summary:
+        'Nutrition and wellness service provider mobile application crafted with clean architecture, delivering core user workflows in close collaboration with the product team.',
+      highlights: [
+        'Implemented key features across the mobile application',
+        'Focused on clean architecture, timely releases, and continuous refinement',
+      ],
+      tags: ['Flutter', 'Dart', 'Firebase', 'Clean Architecture'],
+      platforms: ['iOS', 'Android'],
+      links: [
         {
           label: 'Google Play',
           platform: 'android',
@@ -250,7 +301,7 @@ export const portfolioData = {
         tagline: 'Energetic daily tracker with clean macro & meal cards',
         accent: '#22c55e',
         accentGlow: 'rgba(34, 197, 94, 0.22)',
-        previewImage: planitPreviewImg,
+        previewImage: planitSPPreviewImg,
         screenTitle: 'Daily Wellness',
         screenStatus: 'Goal On Track',
         metrics: [
@@ -427,7 +478,7 @@ export const portfolioData = {
       id: 'languages-frameworks',
       title: 'Languages & Frameworks',
       subtitle: 'Core mobile & web stack',
-      items: ['Flutter SDK (3+ yrs)', 'Dart', 'Flutter Web'],
+      items: ['Flutter SDK (4+ yrs)', 'Dart', 'Flutter Web', 'Flutter Bloc'],
     },
     {
       id: 'architecture',
