@@ -1,3 +1,4 @@
+import brainstakeAdminPreviewImg from '../assets/brainstake-admin-preview.jpg'
 import brainstakePreviewImg from '../assets/brainstake-preview.jpg'
 import ezconsultPreviewImg from '../assets/ezconsult-preview.jpg'
 import ezrxPreviewImg from '../assets/ezrx-preview.jpg'
@@ -90,7 +91,7 @@ export const portfolioData = {
     phone: '+91 9874379052',
     linkedin: 'https://www.linkedin.com/in/arpan-sett-27351b273',
     // Add your GitHub profile URL here when ready:
-    github: '',
+    github: 'https://github.com/ArpanSett89?tab=repositories',
     headline: 'Building clean, scalable cross-platform apps for iOS, Android & Web.',
     summary:
       'Flutter Developer with over 4 years of experience in designing, developing, and deploying high-quality cross-platform mobile applications. Skilled in Flutter, Dart, Firebase, and end-to-end deployment processes for both iOS and Android platforms, delivering robust, scalable apps with clean architecture and high code quality.',
@@ -362,7 +363,7 @@ export const portfolioData = {
         category: 'Education platform · Solo Build',
         tagline: 'Bold modern dashboard crafted end-to-end in Flutter',
         accent: '#8b5cf6',
-        previewImage: brainstakePreviewImg,
+        previewImage: brainstakeAdminPreviewImg,
         accentGlow: 'rgba(139, 92, 246, 0.24)',
         screenTitle: 'Activity Feed',
         screenStatus: 'Production',
