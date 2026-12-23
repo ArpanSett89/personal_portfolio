@@ -1,94 +1,169 @@
 import type { CSSProperties } from 'react'
 import type { ProjectItem } from '../data/portfolio'
-import { AppleIcon, ArrowUpRightIcon, PlayStoreIcon } from './Icons'
+import {
+  AppleIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PlayStoreIcon,
+} from './Icons'
 
 interface ProjectCardProps {
   project: ProjectItem
-  index: number
-  isSelected: boolean
-  onSelect: () => void
+  currentIndex: number
+  totalCount: number
+  onPrev: () => void
+  onNext: () => void
 }
 
 export function ProjectCard({
   project,
-  index,
-  isSelected,
-  onSelect,
+  currentIndex,
+  totalCount,
+  onPrev,
+  onNext,
 }: ProjectCardProps) {
   const cardStyle = {
-    animationDelay: `${index * 70}ms`,
     '--app-accent': project.preview.accent,
     '--app-glow': project.preview.accentGlow,
   } as CSSProperties
 
+  const stepLabel = `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalCount).padStart(2, '0')}`
+
   return (
     <article
-      className={`project-card ${isSelected ? 'is-selected' : ''}`}
+      key={project.id}
+      className="spotlight-card"
       style={cardStyle}
+      aria-live="polite"
     >
-      <button
-        type="button"
-        className="project-card-trigger"
-        onClick={onSelect}
-        aria-pressed={isSelected}
-        data-cursor={isSelected ? 'Active' : 'Preview'}
-      >
-        <div className="project-meta">
-          <div className="project-meta-left">
-            <span className="project-accent-dot" aria-hidden="true" />
-            <span className="project-company">{project.company}</span>
-            <span className="project-category-chip">{project.preview.category}</span>
-          </div>
-          <div className="platform-badges">
-            {isSelected && (
-              <span className="previewing-pill">
-                <span className="previewing-bars" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span>Previewing</span>
-              </span>
-            )}
-            {project.platforms.map((platform) => (
-              <span key={platform} className="platform-pill">
-                {platform}
-              </span>
-            ))}
-          </div>
+      {/* Top Header & Badges */}
+      <div className="spotlight-header">
+        <div className="spotlight-meta-left">
+          <span className="spotlight-index-pill">{stepLabel}</span>
+          <span className="project-category-chip">{project.preview.category}</span>
+          <span className="project-company">{project.company}</span>
         </div>
 
-        <div className="project-header-row">
-          <h3 className="project-title">{project.title}</h3>
-          <span className="project-role">{project.role}</span>
-        </div>
-
-        <p className="project-summary">{project.summary}</p>
-
-        <div className="project-tags">
-          {project.tags.map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
+        <div className="platform-badges">
+          <span className="previewing-pill">
+            <span className="previewing-bars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>Live Preview</span>
+          </span>
+          {project.platforms.map((platform) => (
+            <span key={platform} className="platform-pill">
+              {platform}
             </span>
           ))}
         </div>
-      </button>
+      </div>
 
-      <div className="project-links">
-        {project.links.map((link) => (
-          <a
-            key={link.label}
-            href={link.url}
-            target="_blank"
-            rel="noreferrer"
-            className="store-link"
-            data-cursor="Open"
-          >
-            {link.platform === 'ios' ? <AppleIcon /> : <PlayStoreIcon />}
-            <span>{link.label}</span>
-            <ArrowUpRightIcon />
-          </a>
+      {/* Title, Role & Tagline */}
+      <div className="spotlight-hero">
+        <div className="spotlight-title-row">
+          <h3 className="spotlight-title">{project.title}</h3>
+          <span className="spotlight-role-pill">{project.role}</span>
+        </div>
+        <p className="spotlight-tagline">{project.preview.tagline}</p>
+        <p className="spotlight-summary">{project.summary}</p>
+      </div>
+
+      {/* Metrics Strip */}
+      <div className="spotlight-metrics-row">
+        {project.preview.metrics.map((metric) => (
+          <div key={metric.label} className="spotlight-metric-tile">
+            <span className="spotlight-metric-value">{metric.value}</span>
+            <span className="spotlight-metric-label">{metric.label}</span>
+          </div>
         ))}
+        <div className="spotlight-metric-tile">
+          <span className="spotlight-metric-value">{project.preview.screenStatus}</span>
+          <span className="spotlight-metric-label">Release Status</span>
+        </div>
+      </div>
+
+      {/* Key Features & Engineering Highlights */}
+      <div className="spotlight-bento-grid">
+        <div className="spotlight-panel">
+          <span className="spotlight-panel-kicker">Key App Features</span>
+          <ul className="spotlight-feature-list">
+            {project.preview.keyFeatures.map((feature) => (
+              <li key={feature} className="spotlight-feature-item">
+                <span className="spotlight-feature-check" aria-hidden="true">
+                  <CheckIcon />
+                </span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="spotlight-panel">
+          <span className="spotlight-panel-kicker">Engineering Impact</span>
+          <ol className="spotlight-impact-list">
+            {project.highlights.map((highlight, idx) => (
+              <li key={highlight} className="spotlight-impact-item">
+                <span className="milestone-index">0{idx + 1}</span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      {/* Tech Stack */}
+      <div className="spotlight-stack-row">
+        {project.tags.map((tag) => (
+          <span key={tag} className="tag">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      {/* Action Footer */}
+      <div className="spotlight-footer">
+        <div className="spotlight-store-links">
+          {project.links.map((link) => (
+            <a
+              key={link.label}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className="store-link spotlight-store-btn"
+              data-cursor="Open"
+            >
+              {link.platform === 'ios' ? <AppleIcon /> : <PlayStoreIcon />}
+              <span>{link.label}</span>
+              <ArrowUpRightIcon />
+            </a>
+          ))}
+        </div>
+
+        {totalCount > 1 && (
+          <div className="spotlight-nav-group" aria-label="Browse projects">
+            <button
+              type="button"
+              className="spotlight-nav-btn"
+              onClick={onPrev}
+              aria-label="Previous project"
+            >
+              <ChevronLeftIcon />
+            </button>
+            <button
+              type="button"
+              className="spotlight-nav-btn"
+              onClick={onNext}
+              aria-label="Next project"
+            >
+              <ChevronRightIcon />
+            </button>
+          </div>
+        )}
       </div>
     </article>
   )
