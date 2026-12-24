@@ -9,7 +9,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
     <section id="skills" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">04 / Skills &amp; Tech Stack</span>
+          <span className="section-eyebrow">05 / Skills &amp; Tech Stack</span>
           <h2 className="section-title">Engineering Toolkit</h2>
           <p className="section-subtitle">
             Technologies, architectural patterns, and release workflows used to build reliable

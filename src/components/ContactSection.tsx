@@ -43,7 +43,7 @@ export function ContactSection({
     <section id="contact" className="section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">05 / Contact</span>
+          <span className="section-eyebrow">06 / Contact</span>
           <h2 className="section-title">Let&apos;s Work Together</h2>
           <p className="section-subtitle">
             Looking for a Software Engineer or Flutter Developer? Reach out directly via email,

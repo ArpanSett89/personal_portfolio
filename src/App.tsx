@@ -5,6 +5,7 @@ import { Navbar, type NavItem } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { ProjectsSection } from './components/ProjectsSection'
 import { ExperienceSection } from './components/ExperienceSection'
+import { EducationSection } from './components/EducationSection'
 import { SkillsSection } from './components/SkillsSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
@@ -15,6 +16,7 @@ const navItems: readonly NavItem[] = [
   { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Education', href: '#education' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -54,11 +56,9 @@ function App() {
 
         <ProjectsSection projects={projects} />
 
-        <ExperienceSection
-          experience={experience}
-          education={education}
-          languages={languages}
-        />
+        <ExperienceSection experience={experience} />
+
+        <EducationSection education={education} languages={languages} />
 
         <SkillsSection skills={skills} />
 

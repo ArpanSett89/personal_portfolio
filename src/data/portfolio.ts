@@ -91,7 +91,6 @@ export const portfolioData = {
     email: 'settarpan89@gmail.com',
     phone: '+91 9874379052',
     linkedin: 'https://www.linkedin.com/in/arpan-sett-27351b273',
-    // Add your GitHub profile URL here when ready:
     github: 'https://github.com/ArpanSett89?tab=repositories',
     headline: 'Building clean, scalable cross-platform apps for iOS, Android & Web.',
     summary:
